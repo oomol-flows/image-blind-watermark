@@ -9,3 +9,5 @@ icon: ./icon.png
 name: image-blind-watermark
 repository: https://github.com/oomol-flows/image-blind-watermark
 releaseNotes: init
+displayName: "%image-blind-watermark%"
+description: "%a-powerful-and-easy-to-use-digital-watermarking-solution-that-al%"
