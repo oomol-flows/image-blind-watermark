@@ -1,9 +1,0 @@
-title: "Watermark Decode Flow"
-nodes:
-  - node_id: decode#1
-    task: self::blind-watermark-decode
-    inputs_from:
-      - handle: watermarked_image
-        value: "/oomol-driver/oomol-storage/encoded_result.png"
-      - handle: output_filename
-        value: "decoded_result"

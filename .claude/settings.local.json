@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(curl:*)",
+      "Bash(node:*)",
+      "mcp__oomol__runFlow",
+      "Bash(npm info:*)",
+      "WebFetch(domain:github.com)",
+      "Read(//oomol-driver/oomol-storage/**)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

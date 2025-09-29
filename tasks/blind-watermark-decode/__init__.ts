@@ -8,7 +8,6 @@ type Inputs = {
     watermarked_image: string;
     output_filename: string | null;
 };
-
 type Outputs = {
     decoded_image_path: string;
     extracted_text: string;
