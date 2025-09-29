@@ -1,0 +1,13 @@
+title: "Watermark Encode Flow"
+nodes:
+  - node_id: encode#1
+    task: self::blind-watermark-encode
+    inputs_from:
+      - handle: source_image
+        value: "/oomol-driver/oomol-storage/test_image.png"
+      - handle: watermark_text
+        value: "github.com/zy445566"
+      - handle: font_size
+        value: 1.1
+      - handle: output_filename
+        value: "encoded_result"

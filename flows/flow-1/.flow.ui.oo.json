@@ -1,0 +1,21 @@
+{
+  "nodes": {
+    "blind_watermark#1": {
+      "contentWidth": 508.62046932514295,
+      "rfNode": {
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    "image_preview#1": {
+      "rfNode": {
+        "position": {
+          "x": 550,
+          "y": 260.5
+        }
+      }
+    }
+  }
+}

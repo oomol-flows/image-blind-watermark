@@ -1,0 +1,23 @@
+title: "Blind Watermarking Test Flow"
+nodes:
+  - node_id: blind_watermark#1
+    task: self::blind-watermark
+    inputs_from:
+      - handle: mode
+        value: "encode"
+      - handle: source_image
+        value: "/oomol-driver/oomol-storage/test_image.png"
+      - handle: watermark_text
+        value: "github.com/zy445566"
+      - handle: font_size
+        value: 1.1
+      - handle: output_filename
+        value: "watermarked_test"
+  - node_id: image_preview#1
+    title: "Image preview #1"
+    inputs_from:
+      - handle: image_path
+        from_node:
+          - node_id: blind_watermark#1
+            output_handle: output_image_path
+    task: oomol-preview::image_preview
