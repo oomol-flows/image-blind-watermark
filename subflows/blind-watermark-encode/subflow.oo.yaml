@@ -1,0 +1,115 @@
+title: "Blind Watermark Encode"
+description: "Encode invisible watermarks into images using frequency domain
+  techniques and decode them for verification"
+nodes:
+  - node_id: encode#1
+    task: self::blind-watermark-encode-core
+    inputs_from:
+      - handle: source_image
+        value: "/oomol-driver/oomol-storage/image/5bfdb7727347205bbea44d0e44ac4a27.png"
+        from_flow:
+          - input_handle: source_image
+      - handle: watermark_text
+        value: "Secret Message 2024"
+        from_flow:
+          - input_handle: watermark_text
+      - handle: font_size
+        value: 1.1
+        from_flow:
+          - input_handle: font_size
+      - handle: output_filename
+        value: "demo_encoded"
+        from_flow:
+          - input_handle: output_filename
+      - handle: enable_preview
+        value: true
+      - handle: watermark_density
+        value: 3
+      - handle: adaptive_layout
+        value: true
+
+  - node_id: decode#1
+    task: self::blind-watermark-decode
+    inputs_from:
+      - handle: watermarked_image
+        from_node:
+          - node_id: encode#1
+            output_handle: encoded_image_path
+      - handle: output_filename
+        value: "demo_decoded"
+        from_flow:
+          - input_handle: input
+      - handle: enable_preview
+        value: true
+inputs_def:
+  - handle: source_image
+    description: Source image file to embed watermark
+    json_schema:
+      type: string
+      ui:widget: file
+      ui:options:
+        filters:
+          - name: Image Files
+            extensions:
+              - png
+              - jpg
+              - jpeg
+              - bmp
+        excludeAll: true
+    nullable: false
+    executor_name: nodejs
+  - handle: watermark_text
+    description: Text to embed as invisible watermark
+    json_schema:
+      type: string
+    nullable: false
+    executor_name: nodejs
+  - handle: font_size
+    description: Font size for watermark (affects watermark strength)
+    json_schema:
+      type: number
+      minimum: 0.1
+      maximum: 5
+    value:
+    nullable: true
+    executor_name: nodejs
+  - handle: output_filename
+    description: Output filename (without extension)
+    json_schema:
+      type: string
+    value:
+    nullable: true
+    executor_name: nodejs
+  - handle: input
+    description: Output filename for decoded image (without extension)
+    json_schema:
+      type: string
+    value:
+    nullable: true
+    executor_name: nodejs
+outputs_def:
+  - handle: encoded_image_path
+    json_schema:
+      type: string
+    nullable: false
+    description: Path to the image with embedded watermark
+    executor_name: nodejs
+  - handle: decoded_image_path
+    json_schema:
+      type: string
+    nullable: false
+    description: Path to the processed decode image
+    executor_name: nodejs
+outputs_from:
+  - handle: encoded_image_path
+    from_node:
+      - node_id: encode#1
+        output_handle: encoded_image_path
+  - handle: decoded_image_path
+    from_node:
+      - node_id: decode#1
+        output_handle: decoded_image_path
+forward_previews:
+  - decode#1
+  - encode#1
+icon: ":carbon:locked:"

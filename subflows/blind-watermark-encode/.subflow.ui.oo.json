@@ -1,0 +1,39 @@
+{
+  "nodes": {
+    "encode#1": {
+      "contentWidth": 609.8830558011731,
+      "rfNode": {
+        "position": {
+          "x": 486,
+          "y": 0
+        }
+      }
+    },
+    "decode#1": {
+      "rfNode": {
+        "position": {
+          "x": 1162,
+          "y": 290.5
+        }
+      }
+    }
+  },
+  "pseudoNodes": {
+    "input": {
+      "rfNode": {
+        "position": {
+          "x": 0,
+          "y": 242.5
+        }
+      }
+    },
+    "output": {
+      "rfNode": {
+        "position": {
+          "x": 1648,
+          "y": 283
+        }
+      }
+    }
+  }
+}

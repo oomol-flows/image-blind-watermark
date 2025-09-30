@@ -37,6 +37,29 @@ inputs_def:
     value: encoded_image
     nullable: true
 
+  - handle: watermark_density
+    description: "Watermark density level (1=sparse, 2=normal, 3=dense)"
+    json_schema:
+      type: number
+      minimum: 1
+      maximum: 3
+    value: 3
+    nullable: true
+
+  - handle: adaptive_layout
+    description: "Enable adaptive watermark layout based on image size"
+    json_schema:
+      type: boolean
+    value: true
+    nullable: false
+
+  - handle: enable_preview
+    description: "Enable image preview display"
+    json_schema:
+      type: boolean
+    value: false
+    nullable: false
+
 outputs_def:
   - handle: encoded_image_path
     description: "Path to the image with embedded watermark"
@@ -59,7 +82,10 @@ executor:
     entry: __init__.ts
     spawn: false
 
-title: "Blind Watermark Encode"
-icon: ":carbon:locked:"
+title: "Blind Watermark Encode Core"
+icon: ":carbon:ibm-engineering-workflow-mgmt:"
 description: "Embed invisible watermark text into images using digital
   watermarking technology"
+private: true
+ui:
+  default_width: 597.5758319358177

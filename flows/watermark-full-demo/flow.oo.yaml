@@ -1,23 +1,16 @@
 title: "Watermark Full Demo - Encode and Decode"
 nodes:
-  - node_id: encode#1
-    task: self::blind-watermark-encode
+  - node_id: watermark-full-demo-copy#1
+    title: "Watermark Full Demo - Encode and Decode #1"
     inputs_from:
       - handle: source_image
-        value: "/oomol-driver/oomol-storage/test_image.png"
+        value: /oomol-driver/oomol-storage/image/64e080e20e37cefa103c6c540562d100.jpg
       - handle: watermark_text
-        value: "Secret Message 2024"
+        value: Secret Message 2024
       - handle: font_size
-        value: 1.1
+        value: null
       - handle: output_filename
-        value: "demo_encoded"
-
-  - node_id: decode#1
-    task: self::blind-watermark-decode
-    inputs_from:
-      - handle: watermarked_image
-        from_node:
-          - node_id: encode#1
-            output_handle: encoded_image_path
-      - handle: output_filename
-        value: "demo_decoded"
+        value: null
+      - handle: input
+        value: null
+    subflow: self::blind-watermark-encode

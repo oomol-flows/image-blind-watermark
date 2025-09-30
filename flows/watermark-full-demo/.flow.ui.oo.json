@@ -1,18 +1,11 @@
 {
   "nodes": {
-    "encode#1": {
+    "watermark-full-demo-copy#1": {
+      "contentWidth": 786.9495509177441,
       "rfNode": {
         "position": {
-          "x": 0,
-          "y": 0
-        }
-      }
-    },
-    "decode#1": {
-      "rfNode": {
-        "position": {
-          "x": 600,
-          "y": 0
+          "x": -20.390754874026157,
+          "y": 760.9222665353931
         }
       }
     }

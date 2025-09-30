@@ -2,6 +2,7 @@
   "private": true,
   "dependencies": {
     "canvas": "^3.2.0",
-    "digital-watermarking": "^1.1.15"
+    "digital-watermarking": "^1.1.15",
+    "sharp": "^0.34.4"
   }
 }
